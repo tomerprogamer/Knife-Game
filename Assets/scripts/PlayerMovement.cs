@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,6 +12,9 @@ public class PlayerMovement : MonoBehaviour
     private GameObject activeKnife;
     bool isfacingRight = false; 
     bool faceLeft = true;
+    bool canThrow = true;
+    float coyoteeTime = 0.1f;
+    float coyoteeTimer;
     float jumpForce = 6f;
     [SerializeField] private Animator animator;
     bool isJump = false;
@@ -38,39 +43,58 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
-        horizontalInput = Input.GetAxis("Horizontal");
-        if (horizontalInput < 0f)
-        {
-            faceLeft = true;
-        }
-        if (horizontalInput > 0f)
-        {
-            faceLeft = false;
-        }
+        //Knife throwing code 
         
         if (Input.GetKeyDown(KeyCode.E) )
         {
-            if (activeKnife ==null)
+            
+            if (activeKnife ==null&&canThrow)
             {
-                throwKnife();
-                if (!faceLeft)
-                {
-                    activeKnife.GetComponent<knifeScript>().lookleft = true;
-
-                }
-                else
-                {
-                    activeKnife.GetComponent<knifeScript>().lookleft = false;
-                }
+                canThrow = false; 
+                animator.SetBool("isThrow", true);
+                StartCoroutine(throwKnife());
+                StartCoroutine(AnimationEnd());
+                StartCoroutine(WaitThrow(1f));
             }
             else
             {
                 gameObject.transform.position = activeKnife.transform.position;
             }
         }
+        //Movement code
+        
+        if (animator.GetBool("isThrow") == false)
+        {
+            horizontalInput = Input.GetAxis("Horizontal");
 
-        if (horizontalInput  != 0 && isJump == false)
+            if (horizontalInput < 0f)
+            {
+                faceLeft = true;
+            }
+
+            if (horizontalInput > 0f)
+            {
+                faceLeft = false;
+            }
+
+
+
+            if (Input.GetButtonDown("Jump") && coyoteeTimer>0f)
+            {
+                animator.SetBool("isJump", true);
+                coyoteeTimer = 0f;
+                rb.linearVelocity = new Vector2(0f, jumpForce);
+                isJump = true;
+
+            }
+
+            FlipSprite();
+        }
+        else
+        {
+            horizontalInput = 0;
+        }
+        if (horizontalInput != 0 && isJump == false)
         {
             animator.SetBool("isRun", true);
         }
@@ -78,19 +102,21 @@ public class PlayerMovement : MonoBehaviour
         {
             animator.SetBool("isRun", false);
         }
+
         if (isGrounded() && rb.linearVelocity.y <= 0.01f)
         {
             animator.SetBool("isJump", false);
-            isJump = false; 
+            isJump = false;
         }
-        if (Input.GetButtonDown("Jump") && isGrounded())
+
+        if (isGrounded())
         {
-            animator.SetBool("isJump", true);
-            rb.linearVelocity = new Vector2(0f, jumpForce);
-            isJump = true;
-            
+            coyoteeTimer = coyoteeTime;
         }
-        FlipSprite();
+        else
+        {
+            coyoteeTimer -= Time.deltaTime;
+        }
     }
 
     private void FixedUpdate()
@@ -123,9 +149,33 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    public void throwKnife()
+    IEnumerator throwKnife()
     {
-        activeKnife = Instantiate(knife, new Vector3(transform.position.x,transform.position.y-0.2f,0f), transform.rotation);
         
+        yield return new WaitForSeconds(0.3f);
+        activeKnife = Instantiate(knife, new Vector3(transform.position.x,transform.position.y-0.2f,0f), transform.rotation);
+        if (!faceLeft)
+        {
+            activeKnife.GetComponent<knifeScript>().lookleft = true;
+
+        }
+        else
+        {
+            activeKnife.GetComponent<knifeScript>().lookleft = false;
+        }
+        StartCoroutine(AnimationEnd());
     }
+
+    IEnumerator AnimationEnd()
+    {
+        yield return new WaitForSeconds(0.5f);
+        animator.SetBool("isThrow", false);
+    }
+    IEnumerator WaitThrow(float time)
+    {
+
+        yield return new WaitForSeconds(time);
+        canThrow = true;
+    }
+
 }

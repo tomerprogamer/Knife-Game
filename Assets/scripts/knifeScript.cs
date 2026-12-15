@@ -17,13 +17,13 @@ public class knifeScript : MonoBehaviour
         
         if (lookleft == false)
         {
-            moveDirection = 10;
+            moveDirection = 15;
 
             
         }
         else
         {
-            moveDirection = -10;
+            moveDirection = -15;
             Vector3 ls = transform.localScale;
             ls.x *= -1f;
             transform.localScale = ls;
