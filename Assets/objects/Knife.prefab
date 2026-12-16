@@ -109,6 +109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::knifeScript
   lookleft: 0
   moveDirection: 0
+  playerTake: {fileID: 1326375352216946126, guid: aedad58097806f54aac0317e6ad1c990, type: 3}
 --- !u!61 &2198981970506398660
 BoxCollider2D:
   m_ObjectHideFlags: 0

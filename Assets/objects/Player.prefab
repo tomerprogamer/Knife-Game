@@ -136,6 +136,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   knife: {fileID: 6567270104157967071, guid: 27bafb4a7dcd8024098e8d8663026eb0, type: 3}
+  canThrow: 1
+  extrajump: 0
   animator: {fileID: 1117065590579201760}
   boxSize: {x: 0.8, y: 0.1}
   castDistance: 0.93

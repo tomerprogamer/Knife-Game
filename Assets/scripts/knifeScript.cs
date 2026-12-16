@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 
@@ -7,6 +8,7 @@ public class knifeScript : MonoBehaviour
 {
     public bool lookleft;
     public float moveDirection;
+    public GameObject playerTake; 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,7 +16,7 @@ public class knifeScript : MonoBehaviour
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");     
         Physics2D.IgnoreCollision(player.GetComponent<Collider2D>(), GetComponent<Collider2D>());
-        
+        StartCoroutine(destroySelf());
         if (lookleft == false)
         {
             moveDirection = 15;
@@ -48,5 +50,20 @@ public class knifeScript : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    IEnumerator destroySelf()
+    {
+        
+        yield return new WaitForSeconds(0.5f);
+       // playerTake.transform.position = gameObject.transform.position;
+        Destroy(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        Debug.Log("test");
+        playerTake.GetComponent<PlayerMovement>().rb.linearVelocityY = 0;
+        playerTake.GetComponent<PlayerMovement>().rb.position = gameObject.transform.position;
     }
 }

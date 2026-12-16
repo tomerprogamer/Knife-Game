@@ -12,8 +12,9 @@ public class PlayerMovement : MonoBehaviour
     private GameObject activeKnife;
     bool isfacingRight = false; 
     bool faceLeft = true;
-    bool canThrow = true;
+    public bool canThrow = true;
     float coyoteeTime = 0.1f;
+    public bool extrajump = false;
     float coyoteeTimer;
     float jumpForce = 6f;
     [SerializeField] private Animator animator;
@@ -22,11 +23,12 @@ public class PlayerMovement : MonoBehaviour
     public float castDistance;
     public LayerMask groundLayer;
     public LayerMask deathLayer;
-    Rigidbody2D rb;
+    public Rigidbody2D rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        //Physics.IgnoreCollision(bullet.GetComponent<Collider>(), GetComponent<Collider>());
     }
     public bool isGrounded()
     {
@@ -54,16 +56,17 @@ public class PlayerMovement : MonoBehaviour
                 animator.SetBool("isThrow", true);
                 StartCoroutine(throwKnife());
                 StartCoroutine(AnimationEnd());
-                StartCoroutine(WaitThrow(1f));
+               // StartCoroutine(WaitThrow(1f));
             }
             else
             {
-                gameObject.transform.position = activeKnife.transform.position;
+                rb.linearVelocityY = 0;
+                rb.position = activeKnife.transform.position;
             }
         }
         //Movement code
         
-        if (animator.GetBool("isThrow") == false)
+        if (!animator.GetBool("isThrow"))
         {
             horizontalInput = Input.GetAxis("Horizontal");
 
@@ -79,9 +82,10 @@ public class PlayerMovement : MonoBehaviour
 
 
 
-            if (Input.GetButtonDown("Jump") && coyoteeTimer>0f)
+            if (Input.GetButtonDown("Jump") && (coyoteeTimer>0f||extrajump))
             {
                 animator.SetBool("isJump", true);
+                extrajump = false;
                 coyoteeTimer = 0f;
                 rb.linearVelocity = new Vector2(0f, jumpForce);
                 isJump = true;
@@ -94,7 +98,7 @@ public class PlayerMovement : MonoBehaviour
         {
             horizontalInput = 0;
         }
-        if (horizontalInput != 0 && isJump == false)
+        if (horizontalInput != 0 && !isJump)
         {
             animator.SetBool("isRun", true);
         }
@@ -111,7 +115,9 @@ public class PlayerMovement : MonoBehaviour
 
         if (isGrounded())
         {
+            extrajump = false;
             coyoteeTimer = coyoteeTime;
+            canThrow = true;
         }
         else
         {
@@ -153,10 +159,13 @@ public class PlayerMovement : MonoBehaviour
     {
         
         yield return new WaitForSeconds(0.3f);
+        
         activeKnife = Instantiate(knife, new Vector3(transform.position.x,transform.position.y-0.2f,0f), transform.rotation);
+        activeKnife.GetComponent<knifeScript>().playerTake = gameObject;
         if (!faceLeft)
         {
             activeKnife.GetComponent<knifeScript>().lookleft = true;
+            
 
         }
         else
