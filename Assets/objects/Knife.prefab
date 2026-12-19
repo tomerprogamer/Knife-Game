@@ -110,6 +110,7 @@ MonoBehaviour:
   lookleft: 0
   moveDirection: 0
   playerTake: {fileID: 1326375352216946126, guid: aedad58097806f54aac0317e6ad1c990, type: 3}
+  poofTake: {fileID: 846542878783447938, guid: 3351f0ecce1685b4997a880b6cb9be3d, type: 3}
 --- !u!61 &2198981970506398660
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -8,7 +8,8 @@ public class knifeScript : MonoBehaviour
 {
     public bool lookleft;
     public float moveDirection;
-    public GameObject playerTake; 
+    public GameObject playerTake;
+    public GameObject poofTake;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -55,14 +56,20 @@ public class knifeScript : MonoBehaviour
     IEnumerator destroySelf()
     {
         
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.25f);
        // playerTake.transform.position = gameObject.transform.position;
         Destroy(gameObject);
+        
     }
 
     private void OnDestroy()
     {
         Debug.Log("test");
+        Instantiate(poofTake, gameObject.transform.position, Quaternion.identity);
+        if (lookleft == true)
+        {
+            poofTake.GetComponent<poofScript>().lookleft = true;
+        }
         playerTake.GetComponent<PlayerMovement>().rb.linearVelocityY = 0;
         playerTake.GetComponent<PlayerMovement>().rb.position = gameObject.transform.position;
     }

@@ -61,8 +61,11 @@ public class PlayerMovement : MonoBehaviour
             else
             {
                 rb.linearVelocityY = 0;
+                if (activeKnife !=null)
+            {
                 rb.position = activeKnife.transform.position;
             }
+        }
         }
         //Movement code
         
