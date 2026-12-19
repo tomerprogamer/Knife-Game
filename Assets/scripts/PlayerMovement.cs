@@ -16,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
     float coyoteeTime = 0.1f;
     public bool extrajump = false;
     float coyoteeTimer;
-    float jumpForce = 6f;
+    float jumpForce = 5.5f;
     [SerializeField] private Animator animator;
     bool isJump = false;
     public Vector2 boxSize;  
@@ -29,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         //Physics.IgnoreCollision(bullet.GetComponent<Collider>(), GetComponent<Collider>());
+        
     }
     public bool isGrounded()
     {
@@ -64,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
                 if (activeKnife !=null)
             {
                 rb.position = activeKnife.transform.position;
+                Destroy(gameObject);
             }
         }
         }
@@ -154,7 +156,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (collision.gameObject.layer == 7)
         {
-            SceneManager.LoadScene("SampleScene");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 

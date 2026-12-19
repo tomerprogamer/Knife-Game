@@ -17,16 +17,16 @@ public class knifeScript : MonoBehaviour
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");     
         Physics2D.IgnoreCollision(player.GetComponent<Collider2D>(), GetComponent<Collider2D>());
-        StartCoroutine(destroySelf());
+        StartCoroutine(destroySelf(0.4f));
         if (lookleft == false)
         {
-            moveDirection = 15;
+            moveDirection = 13;
 
             
         }
         else
         {
-            moveDirection = -15;
+            moveDirection = -13;
             Vector3 ls = transform.localScale;
             ls.x *= -1f;
             transform.localScale = ls;
@@ -40,6 +40,7 @@ public class knifeScript : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E))
         {
             Destroy(gameObject);
+            Instantiate(poofTake, gameObject.transform.position, Quaternion.identity);
         }
 
         transform.Translate(Vector2.left * moveDirection * Time.deltaTime);
@@ -53,10 +54,14 @@ public class knifeScript : MonoBehaviour
         }
     }
 
-    IEnumerator destroySelf()
+    IEnumerator destroySelf(float numTake)
     {
         
-        yield return new WaitForSeconds(0.25f);
+        yield return new WaitForSeconds(numTake);
+        Destroy(playerTake);
+        playerTake.GetComponent<PlayerMovement>().rb.linearVelocityY = 0;
+        playerTake.GetComponent<PlayerMovement>().rb.position = gameObject.transform.position;
+        Instantiate(poofTake, gameObject.transform.position, Quaternion.identity);
        // playerTake.transform.position = gameObject.transform.position;
         Destroy(gameObject);
         
@@ -65,12 +70,12 @@ public class knifeScript : MonoBehaviour
     private void OnDestroy()
     {
         Debug.Log("test");
-        Instantiate(poofTake, gameObject.transform.position, Quaternion.identity);
+
         if (lookleft == true)
         {
             poofTake.GetComponent<poofScript>().lookleft = true;
         }
-        playerTake.GetComponent<PlayerMovement>().rb.linearVelocityY = 0;
-        playerTake.GetComponent<PlayerMovement>().rb.position = gameObject.transform.position;
+       // playerTake.GetComponent<PlayerMovement>().rb.linearVelocityY = 0;
+       // playerTake.GetComponent<PlayerMovement>().rb.position = gameObject.transform.position;
     }
 }

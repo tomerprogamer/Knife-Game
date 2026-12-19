@@ -5,6 +5,7 @@ using UnityEngine;
 public class poofScript : MonoBehaviour
 {
     public bool lookleft;
+    public GameObject poofObject; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,6 +28,7 @@ public class poofScript : MonoBehaviour
     IEnumerator destroySelf()
     {
         yield return new WaitForSeconds(0.5f);
+        Instantiate(poofObject, transform.position, transform.rotation);
         Destroy(gameObject);
     }
 }

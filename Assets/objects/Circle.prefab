@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8383382254207026999}
   - component: {fileID: 5621327956368303917}
   - component: {fileID: 1143426170090242488}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4003897171736063901, guid: 7fa1a20bc7c0af14c9972516aec05a8e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -129,3 +129,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   lookleft: 1
+  poofObject: {fileID: 1326375352216946126, guid: aedad58097806f54aac0317e6ad1c990, type: 3}

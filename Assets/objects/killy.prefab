@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7820319124241716649}
   - component: {fileID: 1047838242441916486}
   - component: {fileID: 8005291682136946366}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: killy
   m_TagString: Untagged
   m_Icon: {fileID: 0}

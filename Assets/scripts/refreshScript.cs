@@ -8,7 +8,8 @@ public class refreshScript : MonoBehaviour
     public GameObject playerTake;
     void Start()
     {
-        
+    //    GameObject player = GameObject.FindGameObjectWithTag("Player");     
+      //  Physics2D.IgnoreCollision(player.GetComponent<Collider2D>(), GetComponent<Collider2D>());
     }
 
     // Update is called once per frame
@@ -17,9 +18,9 @@ public class refreshScript : MonoBehaviour
         transform.Rotate(0, spinSpeed*Time.deltaTime, 0);
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        if (collision.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player")
         {
             
             Destroy(gameObject);
