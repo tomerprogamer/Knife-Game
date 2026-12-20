@@ -64,8 +64,8 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearVelocityY = 0;
                 if (activeKnife !=null)
             {
-                rb.position = activeKnife.transform.position;
-                Destroy(gameObject);
+              //  rb.position = activeKnife.transform.position;
+               // Destroy(gameObject);
             }
         }
         }

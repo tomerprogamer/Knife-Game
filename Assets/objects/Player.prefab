@@ -147,7 +147,7 @@ MonoBehaviour:
   deathLayer:
     serializedVersion: 2
     m_Bits: 0
-  rb: {fileID: 0}
+  rb: {fileID: 6885109761540143891}
 --- !u!61 &3365019343753926662
 BoxCollider2D:
   m_ObjectHideFlags: 0

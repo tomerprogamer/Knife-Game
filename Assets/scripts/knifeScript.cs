@@ -17,16 +17,16 @@ public class knifeScript : MonoBehaviour
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");     
         Physics2D.IgnoreCollision(player.GetComponent<Collider2D>(), GetComponent<Collider2D>());
-        StartCoroutine(destroySelf(0.4f));
+        StartCoroutine(destroySelf(0.35f));
         if (lookleft == false)
         {
-            moveDirection = 13;
+            moveDirection = 15;
 
             
         }
         else
         {
-            moveDirection = -13;
+            moveDirection = -15;
             Vector3 ls = transform.localScale;
             ls.x *= -1f;
             transform.localScale = ls;
@@ -40,7 +40,17 @@ public class knifeScript : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E))
         {
             Destroy(gameObject);
-            Instantiate(poofTake, gameObject.transform.position, Quaternion.identity);
+            GameObject poofInstance = Instantiate(poofTake, gameObject.transform.position, Quaternion.identity);
+            poofScript script = poofInstance.GetComponent<poofScript>();
+            script.poofObject = playerTake;
+            if (lookleft == true)
+            {
+                script.lookleft = true;
+            }
+            else
+            {
+                script.lookleft = false;
+            }
         }
 
         transform.Translate(Vector2.left * moveDirection * Time.deltaTime);
@@ -58,10 +68,22 @@ public class knifeScript : MonoBehaviour
     {
         
         yield return new WaitForSeconds(numTake);
-        Destroy(playerTake);
-        playerTake.GetComponent<PlayerMovement>().rb.linearVelocityY = 0;
-        playerTake.GetComponent<PlayerMovement>().rb.position = gameObject.transform.position;
-        Instantiate(poofTake, gameObject.transform.position, Quaternion.identity);
+        //This is version one of the teleport: 
+        //Destroy(playerTake);
+        //playerTake.GetComponent<PlayerMovement>().rb.linearVelocityY = 0; 
+        //playerTake.GetComponent<PlayerMovement>().rb.position = gameObject.transform.position;
+        //in the second version it instead creates an effect that will teleport the player
+        GameObject poofInstance = Instantiate(poofTake, gameObject.transform.position, Quaternion.identity);
+        poofScript script = poofInstance.GetComponent<poofScript>();
+        script.poofObject = playerTake;
+        if (lookleft == true)
+        {
+            script.lookleft = true;
+        }   
+        else
+        {
+            script.lookleft = false;
+        }
        // playerTake.transform.position = gameObject.transform.position;
         Destroy(gameObject);
         
@@ -70,12 +92,5 @@ public class knifeScript : MonoBehaviour
     private void OnDestroy()
     {
         Debug.Log("test");
-
-        if (lookleft == true)
-        {
-            poofTake.GetComponent<poofScript>().lookleft = true;
-        }
-       // playerTake.GetComponent<PlayerMovement>().rb.linearVelocityY = 0;
-       // playerTake.GetComponent<PlayerMovement>().rb.position = gameObject.transform.position;
     }
 }
