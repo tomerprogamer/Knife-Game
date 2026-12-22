@@ -10,7 +10,8 @@ public class PlayerMovement : MonoBehaviour
     private float moveSpeed = 5f;
     public GameObject knife;
     private GameObject activeKnife;
-    bool isfacingRight = false; 
+    bool isfacingRight = false;
+    private bool canReset = false;
     bool faceLeft = true;
     public bool canThrow = true;
     float coyoteeTime = 0.1f;
@@ -48,7 +49,7 @@ public class PlayerMovement : MonoBehaviour
     {
         //Knife throwing code 
         
-        if (Input.GetKeyDown(KeyCode.E) )
+        if (Input.GetKeyDown(KeyCode.E)||Input.GetMouseButtonDown(0))
         {
             
             if (activeKnife ==null&&canThrow)
@@ -57,11 +58,12 @@ public class PlayerMovement : MonoBehaviour
                 animator.SetBool("isThrow", true);
                 StartCoroutine(throwKnife());
                 StartCoroutine(AnimationEnd());
-               // StartCoroutine(WaitThrow(1f));
+                StartCoroutine(WaitThrow(1f));
+                canReset = false;
             }
             else
             {
-                rb.linearVelocityY = 0;
+                //rb.linearVelocityY = 0;
                 if (activeKnife !=null)
             {
               //  rb.position = activeKnife.transform.position;
@@ -122,7 +124,10 @@ public class PlayerMovement : MonoBehaviour
         {
             extrajump = false;
             coyoteeTimer = coyoteeTime;
-            canThrow = true;
+            if (canReset)
+            {
+                canThrow = true;
+            }
         }
         else
         {
@@ -189,7 +194,7 @@ public class PlayerMovement : MonoBehaviour
     {
 
         yield return new WaitForSeconds(time);
-        canThrow = true;
+        canReset = true;
     }
 
 }

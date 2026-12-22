@@ -1,19 +1,24 @@
 using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using static UnityEngine.SceneManagement.SceneManager;
 
 public class doorScript : MonoBehaviour
 {
-
-    void Start()
-    {
-        
-    }
+    
     void OnCollisionEnter2D(Collision2D other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            SceneManager.LoadScene (SceneManager.GetActiveScene().buildIndex + 1);
+            {
+                if (GetActiveScene().buildIndex != 6)
+                {
+                    LoadScene(GetActiveScene().buildIndex + 1);
+                }
+                else
+                {
+                    LoadScene(0);
+                }
+            }
         }
     }
 }

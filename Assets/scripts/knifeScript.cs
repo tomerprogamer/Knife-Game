@@ -37,7 +37,7 @@ public class knifeScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if ((Input.GetKeyDown(KeyCode.E)||Input.GetMouseButtonDown(0)))
         {
             Destroy(gameObject);
             GameObject poofInstance = Instantiate(poofTake, gameObject.transform.position, Quaternion.identity);
