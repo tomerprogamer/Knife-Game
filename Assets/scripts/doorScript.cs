@@ -17,7 +17,9 @@ public class doorScript : MonoBehaviour
                 }
                 else
                 {
+                    Destroy(GameObject.FindWithTag("audio"));
                     LoadScene(0);
+                    
                 }
             }
         }

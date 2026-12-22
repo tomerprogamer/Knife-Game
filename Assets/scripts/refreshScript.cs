@@ -23,7 +23,7 @@ public class refreshScript : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             
-            Destroy(gameObject);
+            Destroy(gameObject); //destroys it self and resets player abilities 
             playerTake.GetComponent<PlayerMovement>().canThrow = true;
             playerTake.GetComponent<PlayerMovement>().extrajump = true;
         }
