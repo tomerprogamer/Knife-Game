@@ -27,5 +27,6 @@ public class refreshScript : MonoBehaviour
             playerTake.GetComponent<PlayerMovement>().canThrow = true;
             playerTake.GetComponent<PlayerMovement>().extrajump = true;
         }
+
     }
 }
