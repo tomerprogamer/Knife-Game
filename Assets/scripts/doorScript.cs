@@ -4,8 +4,9 @@ using static UnityEngine.SceneManagement.SceneManager;
 
 public class doorScript : MonoBehaviour
 {
+    //Code here meant to move the player to next level, will send back to menu if theres no other rooms
     
-    void OnCollisionEnter2D(Collision2D other)
+    void OnCollisionEnter2D(Collision2D other) 
     {
         if (other.gameObject.CompareTag("Player"))
         {

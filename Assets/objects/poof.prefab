@@ -130,3 +130,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   lookleft: 0
   poofObject: {fileID: 0}
+  audioClip: {fileID: 8300000, guid: 7d52dd9712395f44a9aa83629e077e84, type: 3}

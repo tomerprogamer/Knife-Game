@@ -7,6 +7,7 @@ public class poofScript : MonoBehaviour
 {
     public bool lookleft = false;
     public GameObject poofObject; 
+    public AudioClip audioClip;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,10 +35,10 @@ public class poofScript : MonoBehaviour
         Destroy(gameObject);
     }
 
-    IEnumerator makePlayer()
+    IEnumerator makePlayer() //this function moves the player position and play the sfx 
     {
         yield return new WaitForSeconds(0.3f);
-
+        GameObject.FindWithTag("audio").GetComponent<audioScript>().playAudio(audioClip);
         poofObject.GetComponent<PlayerMovement>().rb.linearVelocityY = 0;
         poofObject.GetComponent<PlayerMovement>().rb.position = gameObject.transform.position;
 
