@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - dagger
+  - audio
   layers:
   - Default
   - TransparentFX
